@@ -1,0 +1,40 @@
+### Testes da Finanças API
+### Use a extensão "REST Client" (VS Code) e clique em "Send Request".
+
+@host = http://localhost:3000/api
+@accessToken = COLE_O_ACCESS_TOKEN_AQUI
+@refreshToken = COLE_O_REFRESH_TOKEN_AQUI
+
+### Health check (público)
+GET {{host}}/health
+
+### Cadastro
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "João Teste",
+  "email": "joao@teste.com",
+  "password": "senha123"
+}
+
+### Login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "joao@teste.com",
+  "password": "senha123"
+}
+
+### Dados do usuário autenticado
+GET {{host}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Renovar tokens (use o refresh token)
+POST {{host}}/auth/refresh
+Authorization: Bearer {{refreshToken}}
+
+### Logout
+POST {{host}}/auth/logout
+Authorization: Bearer {{accessToken}}

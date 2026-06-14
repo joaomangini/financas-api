@@ -1,0 +1,54 @@
+# 💰 Finanças API
+
+API de gerenciamento financeiro pessoal: contas, categorias, transações, orçamentos e relatórios — com autenticação JWT (access + refresh token) e automações via n8n.
+
+> Projeto #2 do roteiro de portfólio. O módulo de **auth** desta API serve de **template** reaproveitável nos demais projetos.
+
+## 🧱 Stack
+
+- **NestJS** (Node + TypeScript)
+- **PostgreSQL** (Neon, na nuvem)
+- **Prisma** (ORM)
+- **JWT** (`@nestjs/jwt` + Passport) com access + refresh token rotacionado
+- **bcrypt** (hash de senha)
+- **class-validator** (validação de DTOs)
+
+## 🚀 Como rodar
+
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Crie um banco grátis no [Neon](https://neon.tech) e copie a connection string.
+3. Configure o `.env` (use o `.env.example` como base) com a `DATABASE_URL` e os segredos JWT.
+4. Aplique as migrations:
+   ```bash
+   npx prisma migrate dev
+   ```
+5. Suba a API em modo dev:
+   ```bash
+   npm run start:dev
+   ```
+
+A API sobe em `http://localhost:3000/api`.
+
+## 🔐 Autenticação
+
+Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto as marcadas com `@Public()`.
+
+| Método | Rota                 | Descrição                    | Auth          |
+| ------ | -------------------- | ---------------------------- | ------------- |
+| POST   | `/api/auth/register` | Cadastro                     | Pública       |
+| POST   | `/api/auth/login`    | Login                        | Pública       |
+| POST   | `/api/auth/refresh`  | Renova os tokens             | Refresh token |
+| POST   | `/api/auth/logout`   | Invalida o refresh token     | Access token  |
+| GET    | `/api/auth/me`       | Dados do usuário autenticado | Access token  |
+| GET    | `/api/health`        | Health check                 | Pública       |
+
+## 🗺️ Roadmap
+
+- [x] Fase 0 — Fundação (Prisma + config)
+- [x] Fase 1 — Auth JWT (template)
+- [ ] Fase 2 — Domínio financeiro (contas, categorias, transações)
+- [ ] Fase 3 — Relatórios (resumo mensal, gastos por categoria, orçamento)
+- [ ] Fase 4 — Automações n8n (relatório mensal, alerta de gasto, import CSV)

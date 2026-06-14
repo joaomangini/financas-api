@@ -1,0 +1,26 @@
+# Dependências
+node_modules
+
+# Build
+/dist
+/build
+
+# Variáveis de ambiente
+.env
+.env.*.local
+
+# Prisma (client gerado em output custom, se usado)
+/generated/prisma
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
