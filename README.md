@@ -67,5 +67,5 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 - [ ] Fase 4 — Automações n8n
   - [x] API Key — autenticação máquina-a-máquina (header `x-api-key`)
   - [ ] Relatório mensal automático (n8n agendado → `/reports/summary` → e-mail/Telegram)
-  - [ ] Alerta de gasto (orçamento estourado)
+  - [x] Alerta de gasto — endpoint `GET /budgets/alerts` (estourados + aviso por `threshold`)
   - [ ] Import de transações via CSV

@@ -163,6 +163,18 @@ Content-Type: application/json
 GET {{host}}/budgets?month=6&year=2026
 Authorization: Bearer {{accessToken}}
 
+### ALERTAS: orçamentos estourados no mês (gasto >= planejado)
+GET {{host}}/budgets/alerts?month=6&year=2026
+Authorization: Bearer {{accessToken}}
+
+### ALERTAS com aviso antecipado (dispara já a partir de 80% do planejado)
+GET {{host}}/budgets/alerts?month=6&year=2026&threshold=80
+Authorization: Bearer {{accessToken}}
+
+### ALERTAS via API Key (como o n8n consome para notificar)
+GET {{host}}/budgets/alerts?month=6&year=2026&threshold=80
+x-api-key: {{apiKey}}
+
 ### Detalhe de um orçamento
 GET {{host}}/budgets/{{budgetId}}
 Authorization: Bearer {{accessToken}}
@@ -179,3 +191,4 @@ Content-Type: application/json
 ### Remover orçamento
 DELETE {{host}}/budgets/{{budgetId}}
 Authorization: Bearer {{accessToken}}
+

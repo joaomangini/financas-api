@@ -7,6 +7,7 @@ import {
 import { Budget, Prisma, TransactionType } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateBudgetDto } from './dto/create-budget.dto';
+import { QueryAlertDto } from './dto/query-alert.dto';
 import { QueryBudgetDto } from './dto/query-budget.dto';
 import { UpdateBudgetDto } from './dto/update-budget.dto';
 
@@ -105,6 +106,25 @@ export class BudgetsService {
         exceeded: spent.greaterThan(planned),
       };
     });
+  }
+
+  /**
+   * Orçamentos que dispararam alerta no período: o gasto real já atingiu
+   * (ou ultrapassou) `threshold`% do planejado. Padrão 100% = apenas estourados.
+   * Reaproveita o cálculo de findAll para não duplicar lógica.
+   */
+  async alerts(userId: string, query: QueryAlertDto) {
+    const threshold = query.threshold ?? 100;
+    const budgets = await this.findAll(userId, {
+      month: query.month,
+      year: query.year,
+    });
+    return budgets
+      .filter((budget) => budget.percentage >= threshold)
+      .map((budget) => ({
+        ...budget,
+        over: Math.max(0, Math.round((budget.spent - budget.planned) * 100) / 100),
+      }));
   }
 
   async findOne(userId: string, id: string): Promise<Budget> {
