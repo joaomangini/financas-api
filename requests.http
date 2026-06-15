@@ -4,6 +4,7 @@
 @host = http://localhost:3000/api
 @accessToken = COLE_O_ACCESS_TOKEN_AQUI
 @refreshToken = COLE_O_REFRESH_TOKEN_AQUI
+@apiKey = COLE_A_API_KEY_AQUI
 
 ### Health check (público)
 GET {{host}}/health

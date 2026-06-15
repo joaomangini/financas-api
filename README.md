@@ -36,6 +36,8 @@ A API sobe em `http://localhost:3000/api`.
 
 Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto as marcadas com `@Public()`.
 
+> **Automações (n8n):** rotas protegidas também aceitam o header `x-api-key: <chave>` (autenticação máquina-a-máquina), no lugar do Bearer token. Gere chaves em `POST /api/keys`.
+
 | Método | Rota                 | Descrição                    | Auth          |
 | ------ | -------------------- | ---------------------------- | ------------- |
 | POST   | `/api/auth/register` | Cadastro                     | Pública       |
@@ -54,6 +56,7 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 | Transações     | `GET/POST /api/transactions` (filtros `?type=&accountId=&categoryId=&from=&to=`), `GET/PATCH/DELETE /api/transactions/:id` |
 | Orçamentos     | `GET/POST /api/budgets` (filtro `?month=&year=`, retorna planejado vs gasto real), `GET/PATCH/DELETE /api/budgets/:id` |
 | Relatórios     | `GET /api/reports/summary?month=&year=` (receitas, despesas e saldo), `GET /api/reports/by-category?month=&year=&type=` (total por categoria) |
+| API Keys       | `GET/POST /api/keys` (a chave em texto puro só aparece na criação), `DELETE /api/keys/:id` — usadas pelo n8n via header `x-api-key` |
 
 ## 🗺️ Roadmap
 
@@ -61,4 +64,8 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 - [x] Fase 1 — Auth JWT (template)
 - [x] Fase 2 — Domínio financeiro (contas, categorias, transações)
 - [x] Fase 3 — Relatórios (resumo mensal, gastos por categoria) + Orçamentos (planejado vs gasto real)
-- [ ] Fase 4 — Automações n8n (relatório mensal, alerta de gasto, import CSV)
+- [ ] Fase 4 — Automações n8n
+  - [x] API Key — autenticação máquina-a-máquina (header `x-api-key`)
+  - [ ] Relatório mensal automático (n8n agendado → `/reports/summary` → e-mail/Telegram)
+  - [ ] Alerta de gasto (orçamento estourado)
+  - [ ] Import de transações via CSV

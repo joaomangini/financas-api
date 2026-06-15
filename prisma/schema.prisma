@@ -42,6 +42,21 @@ model User {
   categories   Category[]
   transactions Transaction[]
   budgets      Budget[]
+  apiKeys      ApiKey[]
+}
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  name       String // nome amigável (ex.: "n8n - relatório mensal")
+  hashedKey  String    @unique // sha256 da chave completa (lookup determinístico)
+  prefix     String // primeiros caracteres p/ exibição (ex.: "fin_a1b2c3d4")
+  lastUsedAt DateTime? // última vez que a chave autenticou uma requisição
+  createdAt  DateTime  @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Account {
