@@ -130,6 +130,17 @@ Content-Type: application/json
 GET {{host}}/transactions?type=EXPENSE&from=2026-01-01&to=2026-12-31
 Authorization: Bearer {{accessToken}}
 
+### IMPORTAR transações via CSV (cria várias de uma vez; categoria por nome, deve existir)
+# A última linha tem valor "abc" de propósito, pra você ver o relatório de erros.
+POST {{host}}/transactions/import
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "accountId": "{{accountId}}",
+  "csv": "description,amount,type,date,category\nMercado,200.50,EXPENSE,2026-06-10,Alimentação\nSalário,5000,INCOME,2026-06-05,\nValor ruim,abc,EXPENSE,2026-06-11,\n"
+}
+
 # ============================================================
 #  RELATÓRIOS (Fase 3)
 # ============================================================

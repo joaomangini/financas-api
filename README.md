@@ -53,7 +53,7 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 | -------------- | --------------------------------------------------------- |
 | Contas         | `GET/POST /api/accounts`, `GET/PATCH/DELETE /api/accounts/:id` (cada conta retorna o `balance` calculado) |
 | Categorias     | `GET/POST /api/categories` (filtro `?type=`), `GET/PATCH/DELETE /api/categories/:id` |
-| Transações     | `GET/POST /api/transactions` (filtros `?type=&accountId=&categoryId=&from=&to=`), `GET/PATCH/DELETE /api/transactions/:id` |
+| Transações     | `GET/POST /api/transactions` (filtros `?type=&accountId=&categoryId=&from=&to=`), `POST /api/transactions/import` (CSV em massa), `GET/PATCH/DELETE /api/transactions/:id` |
 | Orçamentos     | `GET/POST /api/budgets` (filtro `?month=&year=`, retorna planejado vs gasto real), `GET/PATCH/DELETE /api/budgets/:id` |
 | Relatórios     | `GET /api/reports/summary?month=&year=` (receitas, despesas e saldo), `GET /api/reports/by-category?month=&year=&type=` (total por categoria) |
 | API Keys       | `GET/POST /api/keys` (a chave em texto puro só aparece na criação), `DELETE /api/keys/:id` — usadas pelo n8n via header `x-api-key` |
@@ -68,4 +68,4 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
   - [x] API Key — autenticação máquina-a-máquina (header `x-api-key`)
   - [ ] Relatório mensal automático (n8n agendado → `/reports/summary` → e-mail/Telegram)
   - [x] Alerta de gasto — endpoint `GET /budgets/alerts` (estourados + aviso por `threshold`)
-  - [ ] Import de transações via CSV
+  - [x] Import de transações via CSV — `POST /transactions/import` (importação parcial + relatório de erros)

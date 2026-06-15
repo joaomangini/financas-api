@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { CreateTransactionDto } from './dto/create-transaction.dto';
+import { ImportTransactionsDto } from './dto/import-transactions.dto';
 import { QueryTransactionDto } from './dto/query-transaction.dto';
 import { UpdateTransactionDto } from './dto/update-transaction.dto';
 import { TransactionsService } from './transactions.service';
@@ -24,6 +25,14 @@ export class TransactionsController {
   @Post()
   create(@CurrentUser('id') userId: string, @Body() dto: CreateTransactionDto) {
     return this.transactions.create(userId, dto);
+  }
+
+  @Post('import')
+  importCsv(
+    @CurrentUser('id') userId: string,
+    @Body() dto: ImportTransactionsDto,
+  ) {
+    return this.transactions.importCsv(userId, dto);
   }
 
   @Get()
