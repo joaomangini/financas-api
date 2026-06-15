@@ -38,3 +38,93 @@ Authorization: Bearer {{refreshToken}}
 ### Logout
 POST {{host}}/auth/logout
 Authorization: Bearer {{accessToken}}
+
+# ============================================================
+#  CONTAS
+# ============================================================
+@accountId = COLE_O_ID_DA_CONTA
+
+### Criar conta
+POST {{host}}/accounts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Nubank",
+  "type": "CHECKING",
+  "initialBalance": 1000
+}
+
+### Listar contas (com saldo calculado)
+GET {{host}}/accounts
+Authorization: Bearer {{accessToken}}
+
+### Detalhe da conta
+GET {{host}}/accounts/{{accountId}}
+Authorization: Bearer {{accessToken}}
+
+# ============================================================
+#  CATEGORIAS
+# ============================================================
+@incomeCategoryId = COLE_O_ID_DA_CATEGORIA
+@expenseCategoryId = COLE_O_ID_DA_CATEGORIA
+
+### Criar categoria de receita
+POST {{host}}/categories
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Salário",
+  "type": "INCOME",
+  "color": "#22c55e"
+}
+
+### Criar categoria de despesa
+POST {{host}}/categories
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Alimentação",
+  "type": "EXPENSE",
+  "color": "#ef4444"
+}
+
+### Listar categorias (filtra por tipo)
+GET {{host}}/categories?type=EXPENSE
+Authorization: Bearer {{accessToken}}
+
+# ============================================================
+#  TRANSAÇÕES
+# ============================================================
+
+### Criar receita
+POST {{host}}/transactions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "description": "Salário de maio",
+  "amount": 5000,
+  "type": "INCOME",
+  "accountId": "{{accountId}}",
+  "categoryId": "{{incomeCategoryId}}"
+}
+
+### Criar despesa
+POST {{host}}/transactions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "description": "Mercado",
+  "amount": 200,
+  "type": "EXPENSE",
+  "accountId": "{{accountId}}",
+  "categoryId": "{{expenseCategoryId}}"
+}
+
+### Listar transações (com filtros opcionais)
+GET {{host}}/transactions?type=EXPENSE&from=2026-01-01&to=2026-12-31
+Authorization: Bearer {{accessToken}}
