@@ -128,3 +128,53 @@ Content-Type: application/json
 ### Listar transações (com filtros opcionais)
 GET {{host}}/transactions?type=EXPENSE&from=2026-01-01&to=2026-12-31
 Authorization: Bearer {{accessToken}}
+
+# ============================================================
+#  RELATÓRIOS (Fase 3)
+# ============================================================
+
+### Resumo mensal (receitas, despesas e saldo do período)
+GET {{host}}/reports/summary?month=6&year=2026
+Authorization: Bearer {{accessToken}}
+
+### Gastos por categoria (ótimo pra gráfico de pizza)
+GET {{host}}/reports/by-category?month=6&year=2026&type=EXPENSE
+Authorization: Bearer {{accessToken}}
+
+# ============================================================
+#  ORÇAMENTOS / BUDGETS (Fase 3)
+# ============================================================
+@budgetId = COLE_O_ID_DO_ORCAMENTO
+
+### Criar orçamento (categoria de despesa + mês + ano + valor planejado)
+POST {{host}}/budgets
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "{{expenseCategoryId}}",
+  "month": 6,
+  "year": 2026,
+  "amount": 800
+}
+
+### Listar orçamentos do mês com planejado vs gasto real
+GET {{host}}/budgets?month=6&year=2026
+Authorization: Bearer {{accessToken}}
+
+### Detalhe de um orçamento
+GET {{host}}/budgets/{{budgetId}}
+Authorization: Bearer {{accessToken}}
+
+### Atualizar valor planejado
+PATCH {{host}}/budgets/{{budgetId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "amount": 1000
+}
+
+### Remover orçamento
+DELETE {{host}}/budgets/{{budgetId}}
+Authorization: Bearer {{accessToken}}

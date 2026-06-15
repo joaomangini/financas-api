@@ -7,8 +7,10 @@ import { AccountsModule } from './accounts/accounts.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
+import { BudgetsModule } from './budgets/budgets.module';
 import { CategoriesModule } from './categories/categories.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { ReportsModule } from './reports/reports.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { UsersModule } from './users/users.module';
 
@@ -21,6 +23,8 @@ import { UsersModule } from './users/users.module';
     AccountsModule,
     CategoriesModule,
     TransactionsModule,
+    BudgetsModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [

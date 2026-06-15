@@ -27,10 +27,7 @@ export class CategoriesController {
   }
 
   @Get()
-  findAll(
-    @CurrentUser('id') userId: string,
-    @Query() query: QueryCategoryDto,
-  ) {
+  findAll(@CurrentUser('id') userId: string, @Query() query: QueryCategoryDto) {
     return this.categories.findAll(userId, query);
   }
 

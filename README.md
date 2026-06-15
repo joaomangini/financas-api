@@ -52,11 +52,13 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 | Contas         | `GET/POST /api/accounts`, `GET/PATCH/DELETE /api/accounts/:id` (cada conta retorna o `balance` calculado) |
 | Categorias     | `GET/POST /api/categories` (filtro `?type=`), `GET/PATCH/DELETE /api/categories/:id` |
 | Transações     | `GET/POST /api/transactions` (filtros `?type=&accountId=&categoryId=&from=&to=`), `GET/PATCH/DELETE /api/transactions/:id` |
+| Orçamentos     | `GET/POST /api/budgets` (filtro `?month=&year=`, retorna planejado vs gasto real), `GET/PATCH/DELETE /api/budgets/:id` |
+| Relatórios     | `GET /api/reports/summary?month=&year=` (receitas, despesas e saldo), `GET /api/reports/by-category?month=&year=&type=` (total por categoria) |
 
 ## 🗺️ Roadmap
 
 - [x] Fase 0 — Fundação (Prisma + config)
 - [x] Fase 1 — Auth JWT (template)
 - [x] Fase 2 — Domínio financeiro (contas, categorias, transações)
-- [ ] Fase 3 — Relatórios (resumo mensal, gastos por categoria, orçamento)
+- [x] Fase 3 — Relatórios (resumo mensal, gastos por categoria) + Orçamentos (planejado vs gasto real)
 - [ ] Fase 4 — Automações n8n (relatório mensal, alerta de gasto, import CSV)

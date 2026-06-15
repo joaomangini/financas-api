@@ -18,7 +18,10 @@ export class UsersService {
     return this.prisma.user.create({ data });
   }
 
-  setRefreshToken(id: string, hashedRefreshToken: string | null): Promise<User> {
+  setRefreshToken(
+    id: string,
+    hashedRefreshToken: string | null,
+  ): Promise<User> {
     return this.prisma.user.update({
       where: { id },
       data: { hashedRefreshToken },

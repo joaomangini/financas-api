@@ -20,10 +20,7 @@ export class JwtRefreshStrategy extends PassportStrategy(
   }
 
   validate(req: Request, payload: JwtPayload): AuthUserWithRefresh {
-    const refreshToken = req
-      .get('authorization')
-      ?.replace('Bearer', '')
-      .trim();
+    const refreshToken = req.get('authorization')?.replace('Bearer', '').trim();
 
     if (!refreshToken) {
       throw new UnauthorizedException('Refresh token ausente');
