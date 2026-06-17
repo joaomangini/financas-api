@@ -4,6 +4,13 @@ API de gerenciamento financeiro pessoal: contas, categorias, transações, orça
 
 > Projeto #2 do roteiro de portfólio. O módulo de **auth** desta API serve de **template** reaproveitável nos demais projetos.
 
+## 🔗 Demo ao vivo
+
+- 🔌 **API:** https://financas-api-wssv.onrender.com/api (teste: `/health`)
+- 🌐 **App (frontend):** https://financas-web-lac.vercel.app — repositório [`financas-web`](https://github.com/joaomangini/financas-web)
+
+> A API roda no plano gratuito da Render e "dorme" após ~15 min sem uso (o 1º acesso leva ~50s pra acordar).
+
 ## 🧱 Stack
 
 - **NestJS** (Node + TypeScript)
@@ -64,8 +71,8 @@ Todas as rotas exigem `Authorization: Bearer <accessToken>` por padrão, exceto 
 - [x] Fase 1 — Auth JWT (template)
 - [x] Fase 2 — Domínio financeiro (contas, categorias, transações)
 - [x] Fase 3 — Relatórios (resumo mensal, gastos por categoria) + Orçamentos (planejado vs gasto real)
-- [ ] Fase 4 — Automações n8n
+- [x] Fase 4 — Automações n8n
   - [x] API Key — autenticação máquina-a-máquina (header `x-api-key`)
-  - [ ] Relatório mensal automático (n8n agendado → `/reports/summary` → e-mail/Telegram)
+  - [x] Relatório mensal automático (n8n agendado → `/reports/summary` → Telegram)
   - [x] Alerta de gasto — endpoint `GET /budgets/alerts` (estourados + aviso por `threshold`)
   - [x] Import de transações via CSV — `POST /transactions/import` (importação parcial + relatório de erros)
